@@ -1,8 +1,13 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
-import "./globals.css";
+import { Inter } from "next/font/google"; // Volvemos a Inter, totalmente compatible en Next.js 14
+import "@/app/globals.css"; 
+import { cn } from "@/lib/utils";
 
-const inter = Inter({ subsets: ["latin"] });
+// Configuramos Inter pasándole la variable CSS que espera shadcn/ui
+const inter = Inter({
+  subsets: ["latin"],
+  variable: "--font-sans", // Mapea exactamente a la variable de tu globals.css
+});
 
 export const metadata: Metadata = {
   title: "FinanceFlow - Gestor Financiero Personal",
@@ -17,7 +22,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es" suppressHydrationWarning>
+    // Reemplazamos geist.variable por inter.variable
+    <html lang="es" suppressHydrationWarning className={cn("dark", inter.variable)}>
       <head>
         <script
           dangerouslySetInnerHTML={{
@@ -33,7 +39,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className={`${inter.className} bg-background text-foreground`}>
+      <body className="font-sans antialiased bg-background text-foreground min-h-screen">
         {children}
       </body>
     </html>
