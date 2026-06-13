@@ -51,17 +51,19 @@ export default function LoginPage() {
     // The store will handle the error message
   };
 
-  // Monitor for successful login
+  // 1. Monitor for successful login (¡Este Effect ya hace todo el trabajo perfectamente!)
   useEffect(() => {
     if (user && !localLoading) {
       setMessage({ type: "success", text: "¡Bienvenido! Redirigiendo..." });
-      setTimeout(() => {
+      const timer = setTimeout(() => {
         router.push("/dashboard");
       }, 1000);
+      
+      return () => clearTimeout(timer); // Limpieza óptima del timer
     }
   }, [user, localLoading, router]);
 
-  // Display any errors from the auth store
+  // 2. Display any errors from the auth store
   useEffect(() => {
     if (error) {
       setMessage({ type: "error", text: error });
@@ -73,10 +75,11 @@ export default function LoginPage() {
     setPassword("password123"); // Demo password
   };
 
-  // If already logged in, redirect
+  // 3. Control pasivo del renderizado:
+  // Si ya hay un usuario logueado, detenemos el renderizado del formulario aquí de forma segura.
+  // Dejamos que el useEffect de arriba se encargue de la redirección real.
   if (user) {
-    router.push("/dashboard");
-    return null;
+    return null; 
   }
 
   return (

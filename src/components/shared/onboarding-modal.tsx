@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useAuth, useFinance } from "@/hooks";
-import { Dialog, DialogContent, Button, Input } from "@/components/ui";
+import { Dialog, DialogContent, Button, Input, DialogHeader, DialogTitle, DialogDescription } from "@/components/ui";
 import { Sparkles, Wallet, Award, CheckCircle, ChevronRight } from "lucide-react";
 import { cn } from "@/lib";
 
@@ -66,24 +66,45 @@ export function OnboardingModal({ open, onOpenChange }: OnboardingModalProps) {
     setStep((prev) => prev + 1);
   };
 
-  const handleClose = () => {
-    // If they close it, we still want to let them complete it or close it
-    localStorage.setItem(`hasCompletedOnboarding_${user?.id || 1}`, "true");
-    onOpenChange(false);
+  //const handleClose = () => {
+  //  // If they close it, we still want to let them complete it or close it
+  //  localStorage.setItem(`hasCompletedOnboarding_${user?.id || 1}`, "true");
+  //  onOpenChange(false);
+  //};
+  // 1. Borra la función handleClose vieja y escribe esta en su lugar:
+  const handleOpenChangeInternal = (isOpening: boolean) => {
+    // Si isOpening es false, significa que el usuario está cerrando el modal
+    if (!isOpening) {
+      localStorage.setItem(`hasCompletedOnboarding_${user?.id || 1}`, "true");
+    }
+    // Ejecutamos la función que viene desde las propiedades del componente
+    onOpenChange(isOpening);
   };
 
   const currentSalary = parseFloat(salaryInput) || 0;
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent onClose={handleClose} className="sm:max-w-md max-w-lg">
-        {/* Progress Bar */}
+    // 2. Aquí cambiamos onOpenChange para que use nuestra nueva función interna
+    <Dialog open={open} onOpenChange={handleOpenChangeInternal}>
+      
+      {/* 3. Aquí quitamos por completo la propiedad onClose que causaba el error */}
+      <DialogContent className="sm:max-w-md max-w-lg">
+        
+        {/* El resto de tu código de las barras de progreso y los pasos se queda igual... */}
         <div className="w-full bg-accent h-1.5 rounded-full overflow-hidden absolute top-0 left-0">
+        {/* Progress Bar */}
           <div
             className="bg-primary h-full transition-all duration-500"
             style={{ width: `${(step / 4) * 100}%` }}
           />
         </div>
+
+        <DialogHeader>
+          <DialogTitle>Configuración Inicial</DialogTitle> 
+          <DialogDescription>
+            Personalicemos tu experiencia en FinanceFlow.
+          </DialogDescription>
+        </DialogHeader>
 
         {/* Step Indicator */}
         <div className="flex justify-center items-center gap-2 mt-4 mb-4">

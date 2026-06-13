@@ -17,7 +17,6 @@ export {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-  useDialog,
 } from "./ui";
 
 // Shared Components

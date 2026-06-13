@@ -23,5 +23,4 @@ export {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-  useDialog,
 } from "./dialog";
